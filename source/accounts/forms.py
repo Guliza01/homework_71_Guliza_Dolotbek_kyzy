@@ -17,3 +17,4 @@ class RegistrationForm(forms.ModelForm):
         }
 
 
+
