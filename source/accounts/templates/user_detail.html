@@ -1,16 +1,49 @@
 {% extends 'base.html' %}
 
 {% block content %}
-    {% if user_object.profile.avatar %}
-        <img class="avatar" src="{{ user_object.profile.avatar.url }}" width="250" height="250" alt="user picture">
-    {% endif %}
-    <div class="d-flex mb-5">
-        <h2>{{ user_object.username }}</h2>
-        <a href="#" class="ms-5">Редактировать профиль</a>
-    </div>
-    <h3>{{ user_object.first_name }}</h3>
-    <p> {{ user_obj.info }}</p>
-    <br>
-    {% include 'partial/post_list.html' %}
+    <header class="d-flex flex-row flex-nowrap align-items-center gap-3 border-bottom pb-4 mb-4">
+            <div class="flex-shrink-0" style="padding-inline-start: 5%">
+                {% if user_object.avatar %}
+                    <img src="{{ user_object.avatar.url }}"
+                         class="rounded-circle "
+                         width="120" height="120"
+                         style="object-fit: cover;"
+                         alt="">
+                {% else %}
+                    <img src="/media/uploads/anonymous-user.webp"
+                         class="rounded-circle "
+                         width="120" height="120"
+                         style="object-fit: cover;"
+                         alt="anonymous">
+                {% endif %}
+            </div>
+            <div class="flex-grow-1 text-center text-sm-start">
+                <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-sm-start gap-2 mb-5">
+                    <h1 class="h4 mb-0">{{ user_object.username }}</h1>
+
+                    {% if request.user == user_object %}
+                        <a href="{% url 'accounts:user_change' user_object.pk %}" class="btn btn-sm btn-outline-secondary">
+                            Редактировать профиль
+                        </a>
+                    {% endif %}
+                </div>
+
+                <ul class="list-unstyled d-flex flex-wrap justify-content-center justify-content-sm-start gap-3 mb-3">
+                    <li><strong>{{ user_object.posts_count }}</strong> · Публикации</li>
+                    <li><strong>{{ user_object.followers_count }}</strong> · Подписчики</li>
+                    <li><strong>{{ user_object.following_count }}</strong> · Подписки</li>
+                </ul>
+
+                {% if user_object.first_name %}
+                    <p class="fw-semibold mb-1">{{ user_object.first_name }}</p>
+                {% endif %}
+
+                {% if user_object.info %}
+                    <p class="text-break mb-0" style="white-space: pre-wrap;">{{ user_object.info }}</p>
+                {% endif %}
+            </div>
+    </header>
+
+    {% include "partial/post_list.html" %}
 
 {% endblock %}

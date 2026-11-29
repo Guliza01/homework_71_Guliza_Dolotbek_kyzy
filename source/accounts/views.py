@@ -1,8 +1,8 @@
 from django.contrib.auth import login, get_user_model
-from django.contrib.auth.mixins import LoginRequiredMixin
-from django.shortcuts import redirect
-from django.views.generic import CreateView, DetailView, ListView
-from accounts.forms import RegistrationForm
+from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
+from django.shortcuts import redirect, reverse
+from django.views.generic import CreateView, DetailView, ListView, UpdateView
+from accounts.forms import RegistrationForm, UserChangeForm
 from webapp.models import Post
 from accounts.models import User
 from django.db.models import Q
@@ -35,6 +35,19 @@ class UserDetailView(LoginRequiredMixin, DetailView):
         context = super().get_context_data(**kwargs)
         context['posts'] = Post.objects.filter(author=self.kwargs['pk']).order_by('-created_at')
         return context
+
+
+class UserChangeView(LoginRequiredMixin, UserPassesTestMixin, UpdateView):
+    model = get_user_model()
+    template_name = 'user_change.html'
+    context_object_name = 'user_object'
+    form_class = UserChangeForm
+
+    def test_func(self):
+        return self.request.user == self.get_object()
+
+    def get_success_url(self):
+        return reverse('accounts:user_detail', kwargs={'pk': self.request.user.pk})
 
 
 class RegisterView(CreateView):
