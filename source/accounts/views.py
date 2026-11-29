@@ -1,13 +1,31 @@
 from django.contrib.auth import login, get_user_model
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.shortcuts import redirect
-from django.views.generic import CreateView, DetailView
+from django.views.generic import CreateView, DetailView, ListView
 from accounts.forms import RegistrationForm
 from webapp.models import Post
 from accounts.models import User
+from django.db.models import Q
 
 
-class UserDetailView(DetailView, LoginRequiredMixin):
+class UserSearchView(ListView):
+    model = get_user_model()
+    template_name = "user_search.html"
+    context_object_name = "users"
+
+    def get_queryset(self):
+        query = self.request.GET.get("q", "").strip()
+        users = super().get_queryset()
+        if not query:
+            return users.none()
+        queryset = users.filter(
+            Q(username__icontains=query) |
+            Q(email__icontains=query) |
+            Q(first_name__icontains=query)).order_by("username")
+        return queryset
+
+
+class UserDetailView(LoginRequiredMixin, DetailView):
     model = get_user_model()
     template_name = 'user_detail.html'
     context_object_name = 'user_object'

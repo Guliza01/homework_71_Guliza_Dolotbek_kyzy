@@ -11,11 +11,13 @@ class RegistrationForm(UserCreationForm):
            'phone': forms.NumberInput(attrs={'class': 'form-control'}),
         },
         labels = {
-            'password1': 'Пароль',
-            'password2': 'Пароль для подтверждения',
             'first_name': 'Имя',
             'username': 'Логин'
         }
+
+
+
+
 
 
 
