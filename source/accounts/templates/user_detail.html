@@ -1,16 +1,16 @@
 {% extends 'base.html' %}
 
 {% block content %}
-    <h1>Личная страница пользователя {{ user_object.get_full_name|default:user_object.username }}</h1>
     {% if user_object.profile.avatar %}
         <img class="avatar" src="{{ user_object.profile.avatar.url }}" width="250" height="250" alt="user picture">
     {% endif %}
-    <p>Логин: {{ user_object.username }}</p>
-    <p>Имя: {{ user_object.first_name }}</p>
-    <p>Фамилия: {{ user_object.last_name }}</p>
-    <p>Почта: {{ user_object.email }}</p>
-
-    <h2 class="text-center clear">Публикации пользователя:</h2>
-
+    <div class="d-flex mb-5">
+        <h2>{{ user_object.username }}</h2>
+        <a href="#" class="ms-5">Редактировать профиль</a>
+    </div>
+    <h3>{{ user_object.first_name }}</h3>
+    <p> {{ user_obj.info }}</p>
+    <br>
+    {% include 'partial/post_list.html' %}
 
 {% endblock %}
