@@ -1,20 +1,26 @@
 from django import forms
 from accounts.models import User
+from django.contrib.auth.forms import UserCreationForm
 
 
-class RegistrationForm(forms.ModelForm):
-    class Meta:
+class RegistrationForm(UserCreationForm):
+    class Meta(UserCreationForm.Meta):
         model = User
-        fields = ('first_name','username', 'avatar', 'phone', 'email', 'password', 'gender', 'info',)
-
+        fields = ('first_name','username', 'avatar', 'phone', 'email', 'password1','password2', 'gender', 'info',)
         widgets = {
            'phone': forms.NumberInput(attrs={'class': 'form-control'}),
-            'password': forms.PasswordInput(attrs={'class': 'form-control'}),
         },
         labels = {
-            'password': 'Пароль',
+            'password1': 'Пароль',
+            'password2': 'Пароль для подтверждения',
             'first_name': 'Имя',
+            'username': 'Логин'
         }
+
+
+
+
+
 
 
 
