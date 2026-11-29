@@ -15,7 +15,7 @@ class UserDetailView(DetailView, LoginRequiredMixin):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context['posts'] = Post.objects.filter(user=self.request.user)
+        context['posts'] = Post.objects.filter(author=self.kwargs['pk']).order_by('-created_at')
         return context
 
 
@@ -26,7 +26,6 @@ class RegisterView(CreateView):
 
     def form_valid(self, form):
         user = form.save()
-        User.objects.create(user=user)
         login(self.request, user)
         return redirect(self.get_success_url())
 
