@@ -1,8 +1,10 @@
+from django.shortcuts import get_object_or_404, redirect
 from webapp.models import Post
-from django.views.generic import CreateView, DetailView, ListView, DeleteView, UpdateView
-from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
+from django.views.generic import CreateView, DetailView, ListView, View
+from django.contrib.auth.mixins import LoginRequiredMixin
 from webapp.forms import PostForm
-from django.urls import reverse_lazy
+from django.urls import reverse_lazy, reverse
+from django.utils.http import url_has_allowed_host_and_scheme
 
 
 class PostCreateView(LoginRequiredMixin, CreateView):
@@ -30,5 +32,31 @@ class PostListView(LoginRequiredMixin, ListView):
     def get_queryset(self):
         following = self.request.user.following.all()
         return Post.objects.filter(author__in=following).order_by("-created_at")
+
+
+class PostLikeView(LoginRequiredMixin, View):
+    model = Post
+
+    def post(self, request, pk):
+        post = get_object_or_404(Post, pk=pk)
+        user = request.user
+        if post.likes.filter(pk=user.pk).exists():
+            post.likes.remove(user)
+        else:
+            post.likes.add(user)
+        return redirect(self.get_success_url())
+
+    def get_success_url(self):
+        next_url = self.request.POST.get("next")
+        if next_url and url_has_allowed_host_and_scheme(next_url, allowed_hosts={self.request.get_host()}, require_https=self.request.is_secure(),):
+            return next_url
+
+        return reverse("webapp:post_list")
+
+
+
+
+
+
 
 

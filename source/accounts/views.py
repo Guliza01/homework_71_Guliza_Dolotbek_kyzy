@@ -8,7 +8,7 @@ from accounts.models import User
 from django.db.models import Q
 
 
-class UserSearchView(ListView):
+class UserSearchView(LoginRequiredMixin, ListView):
     model = get_user_model()
     template_name = "user_search.html"
     context_object_name = "users"
