@@ -1,6 +1,6 @@
 from webapp.models import Post
 from django.views.generic import CreateView, DetailView, ListView, DeleteView, UpdateView
-from django.contrib.auth.mixins import LoginRequiredMixin
+from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from webapp.forms import PostForm
 from django.urls import reverse_lazy
 
@@ -16,19 +16,19 @@ class PostCreateView(LoginRequiredMixin, CreateView):
         return super().form_valid(form)
 
 
-class PostDetailView(DetailView):
+class PostDetailView(LoginRequiredMixin, DetailView):
     template_name = 'post_detail.html'
     model = Post
     context_object_name = 'post_obj'
 
 
-class PostListView(ListView):
+class PostListView(LoginRequiredMixin, ListView):
     template_name = 'index.html'
     model = Post
-    context_object_name = 'posts'
+    context_object_name = 'post_obj_list'
 
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        context['user'] = self.request.user
-        return context
+    def get_queryset(self):
+        following = self.request.user.following.all()
+        return Post.objects.filter(author__in=following).order_by("-created_at")
+
 

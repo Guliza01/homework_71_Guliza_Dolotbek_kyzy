@@ -1,12 +1,12 @@
 {% extends 'base.html' %}
 
 {% block content %}
-    <header class="d-flex flex-row flex-nowrap align-items-center gap-3 border-bottom pb-4 mb-4">
+    <header class="d-flex flex-row flex-nowrap align-items-center gap-3 border-bottom mb-2" style=" padding-bottom: 55px">
             <div class="flex-shrink-0" style="padding-inline-start: 5%">
                 {% if user_object.avatar %}
                     <img src="{{ user_object.avatar.url }}"
                          class="rounded-circle "
-                         width="120" height="120"
+                         width="180" height="180"
                          style="object-fit: cover;"
                          alt="">
                 {% else %}
@@ -34,6 +34,18 @@
                     <li><strong>{{ user_object.following_count }}</strong> · Подписки</li>
                 </ul>
 
+                {% if user_object.pk != request.user.pk %}
+                    <form method="post" action="{% url 'accounts:follow' user_object.pk %}" class="my-4">
+                        {% csrf_token %}
+                            {% if is_following %}
+                                <button class="fw-semibold btn-solid theme-accent">Отписаться</button>
+                            {% else %}
+                                <button class="fw-semibold btn-solid theme-accent">Подписаться</button>
+                            {%  endif %}
+                    </form>
+                {%  endif %}
+
+
                 {% if user_object.first_name %}
                     <p class="fw-semibold mb-1">{{ user_object.first_name }}</p>
                 {% endif %}
@@ -43,7 +55,16 @@
                 {% endif %}
             </div>
     </header>
-
-    {% include "partial/post_list.html" %}
+    <div class="row row-cols-3">
+        {% for post in posts %}
+            <div class="col mb-4">
+                <div class="card">
+                    <a href="{% url 'webapp:post_detail' post.pk %}">
+                        <img src="{{ post.picture.url }}" class="card-img-top" alt="insta-image">
+                    </a>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
 
 {% endblock %}

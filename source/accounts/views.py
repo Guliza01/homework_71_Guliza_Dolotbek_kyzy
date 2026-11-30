@@ -1,7 +1,7 @@
 from django.contrib.auth import login, get_user_model
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
-from django.shortcuts import redirect, reverse
-from django.views.generic import CreateView, DetailView, ListView, UpdateView
+from django.shortcuts import redirect, reverse, render, get_object_or_404
+from django.views.generic import CreateView, DetailView, ListView, UpdateView, View
 from accounts.forms import RegistrationForm, UserChangeForm
 from webapp.models import Post
 from accounts.models import User
@@ -34,7 +34,23 @@ class UserDetailView(LoginRequiredMixin, DetailView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['posts'] = Post.objects.filter(author=self.kwargs['pk']).order_by('-created_at')
+        context['is_following'] = self.request.user.following.filter(pk=self.kwargs['pk']).exists()
         return context
+
+
+class FollowView(LoginRequiredMixin, View):
+    model = get_user_model()
+
+    def post(self, request, pk):
+        user = self.request.user
+        following_user = get_object_or_404(User, pk=pk)
+        following = user.following
+        if user.pk != following_user.pk:
+            if not following.filter(pk=pk).exists():
+                following.add(following_user)
+            else:
+                following.remove(following_user)
+        return redirect('accounts:user_detail', pk=pk)
 
 
 class UserChangeView(LoginRequiredMixin, UserPassesTestMixin, UpdateView):
