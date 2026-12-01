@@ -1,0 +1,171 @@
+[
+{
+  "model": "accounts.user",
+  "pk": 2,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$JfCUGL9jVy5MJ9eZIIj5SL$r4eoECczrAT9OPtjlRP7gkdV4cm22zDOMbOvTg1jQS4=",
+    "last_login": "2026-12-01T10:45:35.372Z",
+    "is_superuser": true,
+    "username": "admin",
+    "first_name": "ADMIN",
+    "last_name": "",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-11-26T07:54:27.835Z",
+    "email": "",
+    "avatar": "uploads/cookie_UB9KVoA.jpg",
+    "info": "qtrwdqwhgdvesjvhbsdkjv dkvfkbjfkjnbfd",
+    "phone": "",
+    "gender": "Не указано",
+    "groups": [],
+    "user_permissions": [],
+    "following": [
+      [
+        "Cookie"
+      ]
+    ]
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 3,
+  "fields": {
+    "password": "siu",
+    "last_login": "2026-11-27T08:17:51Z",
+    "is_superuser": false,
+    "username": "user",
+    "first_name": "user",
+    "last_name": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-11-26T16:33:54Z",
+    "email": "user@mail.com",
+    "avatar": "uploads/3d-illustration-with-online-avatar_23-2151303097.avif",
+    "info": "",
+    "phone": "6546346t34",
+    "gender": "Женский",
+    "groups": [],
+    "user_permissions": [],
+    "following": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 4,
+  "fields": {
+    "password": "user2",
+    "last_login": "2026-11-27T08:19:13Z",
+    "is_superuser": false,
+    "username": "user2",
+    "first_name": "user1",
+    "last_name": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-11-27T08:19:05Z",
+    "email": "user2@mail.com",
+    "avatar": "uploads/3d-illustration-with-online-avatar_23-2151303097_Ze4CtUz.avif",
+    "info": "",
+    "phone": "6546346t34",
+    "gender": "Женский",
+    "groups": [],
+    "user_permissions": [],
+    "following": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 5,
+  "fields": {
+    "password": "www",
+    "last_login": "2026-11-27T14:14:55.813Z",
+    "is_superuser": false,
+    "username": "User",
+    "first_name": "User",
+    "last_name": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-11-27T14:14:55.296Z",
+    "email": "dolotbekguliza@mail.ru",
+    "avatar": "uploads/3d-illustration-with-online-avatar_23-2151303097_EXS1o6k.avif",
+    "info": "",
+    "phone": "6546346t34",
+    "gender": "Мужской",
+    "groups": [],
+    "user_permissions": [],
+    "following": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 6,
+  "fields": {
+    "password": "user3",
+    "last_login": "2026-11-27T14:57:35Z",
+    "is_superuser": false,
+    "username": "user3",
+    "first_name": "user3",
+    "last_name": "anonym",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-11-27T14:57:32Z",
+    "email": "user3@mail.com",
+    "avatar": "uploads/3d-illustration-with-online-avatar_23-2151303097_EX53ygL.avif",
+    "info": "",
+    "phone": "6546346t34",
+    "gender": "Мужской",
+    "groups": [],
+    "user_permissions": [],
+    "following": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 7,
+  "fields": {
+    "password": "u4",
+    "last_login": "2026-11-27T15:07:24Z",
+    "is_superuser": false,
+    "username": "u4",
+    "first_name": "u4",
+    "last_name": "u4",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-11-27T15:07:21Z",
+    "email": "u4@mail.com",
+    "avatar": "uploads/3d-illustration-with-online-avatar_23-2151303097_eSN0wZs.avif",
+    "info": "",
+    "phone": "6546346t34",
+    "gender": "Не указано",
+    "groups": [],
+    "user_permissions": [],
+    "following": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 8,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$vw0QYgL0yf0Gcb7ziPfkIK$jrqi/GQcC0uJO1mgoHglKV6PlWZ6qaJ1Dbxpd2qeEsU=",
+    "last_login": "2026-12-01T10:37:08.073Z",
+    "is_superuser": false,
+    "username": "Cookie",
+    "first_name": "Cookie",
+    "last_name": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-11-29T05:54:35.963Z",
+    "email": "Cookie@mail.ru",
+    "avatar": "uploads/картинка_заглушка.jpg",
+    "info": "",
+    "phone": "6546346t34",
+    "gender": "Мужской",
+    "groups": [],
+    "user_permissions": [],
+    "following": [
+      [
+        "admin"
+      ]
+    ]
+  }
+}
+]
