@@ -1,0 +1,20 @@
+<ul class="list-group">
+    {% for comment in comments %}
+        <li class="list-group-item">
+            <a class="d-inline-flex align-items-center gap-2 fg-black text-decoration-none"
+               href="{% url 'accounts:user_detail' comment.author.pk %}">
+                {% if comment.author.avatar %}
+                    <img src="{{ comment.author.avatar.url }}"
+                         class="rounded-circle"
+                         width="36" height="36"
+                         style="object-fit: cover;"
+                         alt="">
+                {% endif %}
+                <strong>{{ comment.author.username }}</strong>
+            </a>
+            <p class="mt-2 mb-0 text-break">{{ comment.text }}</p>
+        </li>
+    {% empty %}
+        <li class="list-group-item text-muted">Комментариев пока нет</li>
+    {% endfor %}
+</ul>

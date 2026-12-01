@@ -21,7 +21,7 @@
                 <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-sm-start gap-2 mb-5">
                     <h1 class="h4 mb-0">{{ user_object.username }}</h1>
 
-                    {% if request.user == user_object %}
+                    {% if request.user == user_object and request.user.is_authenticated %}
                         <a href="{% url 'accounts:user_change' user_object.pk %}" class="btn btn-sm btn-outline-secondary">
                             Редактировать профиль
                         </a>
@@ -34,10 +34,10 @@
                     <li><strong>{{ user_object.following_count }}</strong> · Подписки</li>
                 </ul>
 
-                {% if user_object.pk != request.user.pk %}
+                {% if user_object.pk != request.user.pk and request.user.is_authenticated %}
                     <form method="post" action="{% url 'accounts:follow' user_object.pk %}" class="my-4">
                         {% csrf_token %}
-                            {% if is_following %}
+                            {% if is_following  %}
                                 <button class="fw-semibold btn-solid theme-accent">Отписаться</button>
                             {% else %}
                                 <button class="fw-semibold btn-solid theme-accent">Подписаться</button>

@@ -1,8 +1,8 @@
 from django.shortcuts import get_object_or_404, redirect
-from webapp.models import Post
+from webapp.models import Post, Comment
 from django.views.generic import CreateView, DetailView, ListView, View
 from django.contrib.auth.mixins import LoginRequiredMixin
-from webapp.forms import PostForm
+from webapp.forms import PostForm, CommentForm
 from django.urls import reverse_lazy, reverse
 from django.utils.http import url_has_allowed_host_and_scheme
 
@@ -23,6 +23,12 @@ class PostDetailView(LoginRequiredMixin, DetailView):
     model = Post
     context_object_name = 'post_obj'
 
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["comments"] = Comment.objects.filter(post=self.object,).order_by("-created_at")
+        context["form"] = CommentForm()
+        return context
+
 
 class PostListView(LoginRequiredMixin, ListView):
     template_name = 'index.html'
@@ -33,6 +39,11 @@ class PostListView(LoginRequiredMixin, ListView):
         following = self.request.user.following.all()
         return Post.objects.filter(author__in=following).order_by("-created_at")
 
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["form"] = CommentForm()
+        return context
+    
 
 class PostLikeView(LoginRequiredMixin, View):
     model = Post
@@ -50,7 +61,6 @@ class PostLikeView(LoginRequiredMixin, View):
         next_url = self.request.POST.get("next")
         if next_url and url_has_allowed_host_and_scheme(next_url, allowed_hosts={self.request.get_host()}, require_https=self.request.is_secure(),):
             return next_url
-
         return reverse("webapp:post_list")
 
 
