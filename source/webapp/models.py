@@ -15,4 +15,16 @@ class Post(models.Model):
         return self.likes.count()
 
     def __str__(self):
-        return f'username:{self.user.username}\npost: {self.post}]\npicture:{self.picture} '
+        return f'username:{self.user.username}\npost: {self.post}]\npicture:{self.picture.url}'
+
+
+class Comment(models.Model):
+    post = models.ForeignKey('webapp.Post', related_name='comments', on_delete=models.CASCADE,
+                                verbose_name='Публикация')
+    text = models.TextField(max_length=600, verbose_name='Комментарий')
+    author = models.ForeignKey(get_user_model(), related_name='comments', on_delete=models.CASCADE,verbose_name='Автор')
+    created_at = models.DateTimeField(auto_now_add=True, verbose_name="Дата создания")
+    updated_at = models.DateTimeField(auto_now=True, verbose_name="Дата обновления")
+
+    def __str__(self):
+        return f'{self.pk} - {self.text[:20]}'
