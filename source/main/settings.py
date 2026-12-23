@@ -130,8 +130,8 @@ MAILERS = {
     },
 }
 
-# LOGIN_REDIRECT_URL = ''
-# LOGOUT_REDIRECT_URL = ''
+LOGIN_REDIRECT_URL = 'webapp:post_list'
+LOGOUT_REDIRECT_URL = 'webapp:post_list'
 
 MEDIA_ROOT = BASE_DIR / 'uploads'
 MEDIA_URL = '/media/'

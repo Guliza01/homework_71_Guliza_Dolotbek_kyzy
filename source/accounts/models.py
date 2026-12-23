@@ -12,7 +12,7 @@ class User(AbstractUser):
     email = models.EmailField(max_length=200, unique=True, null=False, blank=False, verbose_name='E-mail')
     avatar = models.ImageField(null=False, blank=False, upload_to='uploads', verbose_name='Аватар')
     info = models.TextField(max_length=1000, null=True, blank=True, verbose_name='Информация о пользователе')
-    phone = models.CharField(max_length=17, blank=False, verbose_name='Номер телефона')
+    phone = models.CharField(max_length=17, blank=True, verbose_name='Номер телефона')
     gender = models.CharField(max_length=20, choices=GENDER, default="Не указано", verbose_name='Пол')
     following = models.ManyToManyField("self", symmetrical=False, related_name="followers", blank=True,
                                        verbose_name="Подписки", )
