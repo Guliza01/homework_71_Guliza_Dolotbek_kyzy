@@ -1,11 +1,12 @@
-from rest_framework import viewsets
-from webapp.models import Post
-from api.serializers import PostSerializer
+from rest_framework import viewsets, status
+from webapp.models import Post, Comment
+from api.serializers import PostSerializer, CommentSerializer
 from rest_framework.decorators import action
 from rest_framework.response import Response
 from rest_framework.permissions import IsAuthenticated, AllowAny
-from rest_framework import status
-from api.permissions import IsPostAuthor
+from api.permissions import IsPostAuthor, IsCommentAuthor
+from django.shortcuts import get_object_or_404
+
 
 class PostViewSet(viewsets.ModelViewSet):
     queryset = Post.objects.all()
@@ -32,6 +33,24 @@ class PostViewSet(viewsets.ModelViewSet):
         else:
             post.likes.add(request.user)
         return Response({"likes_count": post.likes.count()}, status=status.HTTP_200_OK)
+
+
+class CommentViewSet(viewsets.ModelViewSet):
+    queryset = Comment.objects.all()
+    serializer_class = CommentSerializer
+
+    def perform_create(self, serializer):
+        post = get_object_or_404(Post, pk=self.request.data.get("post"))
+        serializer.save(author=self.request.user, post=post)
+
+    def get_permissions(self):
+        if self.action in ["update","partial_update","destroy",]:
+            permission_classes = [IsAuthenticated, IsCommentAuthor,]
+        elif self.action in ["create", "like"]:
+            permission_classes = [IsAuthenticated]
+        else:
+            permission_classes = [AllowAny,]
+        return [permission()for permission in permission_classes]
 
 
 
