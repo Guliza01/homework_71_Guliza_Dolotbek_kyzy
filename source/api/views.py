@@ -3,13 +3,22 @@ from webapp.models import Post
 from api.serializers import PostSerializer
 from rest_framework.decorators import action
 from rest_framework.response import Response
-from rest_framework.permissions import IsAuthenticatedOrReadOnly
+from rest_framework.permissions import IsAuthenticated, AllowAny
 from rest_framework import status
+from api.permissions import IsPostAuthor
 
 class PostViewSet(viewsets.ModelViewSet):
     queryset = Post.objects.all()
     serializer_class = PostSerializer
-    permission_classes = [IsAuthenticatedOrReadOnly]
+
+    def get_permissions(self):
+        if self.action in ["update","partial_update","destroy",]:
+            permission_classes = [IsAuthenticated,IsPostAuthor,]
+        elif self.action in ["create", "like"]:
+            permission_classes = [IsAuthenticated]
+        else:
+            permission_classes = [AllowAny,]
+        return [permission()for permission in permission_classes]
 
     def perform_create(self, serializer):
         serializer.save(author=self.request.user)

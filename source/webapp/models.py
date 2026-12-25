@@ -11,11 +11,11 @@ class Post(models.Model):
     likes = models.ManyToManyField(get_user_model(), related_name="liked_posts", blank=True, verbose_name='Лайк')
 
     @property
-    def like_count(self):
+    def likes_count(self):
         return self.likes.count()
 
     def __str__(self):
-        return f'username:{self.user.username}\npost: {self.post}]\npicture:{self.picture.url}'
+        return f'username:{self.author.username}\npost: {self.post}]\npicture:{self.picture.url}'
 
 
 class Comment(models.Model):
