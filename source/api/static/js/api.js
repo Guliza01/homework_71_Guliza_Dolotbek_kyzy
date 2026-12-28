@@ -1,8 +1,5 @@
 function makeRequest(url, method, csrfToken, onload) {
     const xhr = new XMLHttpRequest();
-    console.log("origin:", location.origin);
-    console.log("localStorage:", localStorage);
-    console.log("token:", localStorage.getItem("apiToken"));
 
     xhr.open(method||'GET', url);
     const apiToken = localStorage.getItem("apiToken");
@@ -40,6 +37,5 @@ window.addEventListener('load', ()=>{
     const likes = document.querySelectorAll(".like_button");
     likes.forEach((like)=>{
         like.addEventListener('submit', onClick)
-        console.log('LIKE:', like);
     });
 })
